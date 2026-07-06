@@ -1,2 +1,2 @@
-# PIC32_REMOTE_CONTROLLER
+# pic32mz-smart-irrigation-gateway
 stage Sintware
