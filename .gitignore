@@ -32,3 +32,20 @@ mqtt_credentials.h
 
 # Logs
 *.log
+# MPLAB / CMake build folders
+_build/
+out/
+
+# Build outputs
+*.elf
+*.hex
+*.map
+*.xml
+*.lst
+*.o
+*.d
+*.bin
+
+# Temporary files
+*.tmp
+*.log
