@@ -1,0 +1,34 @@
+# Build outputs
+build/
+dist/
+debug/
+*.elf
+*.hex
+*.map
+*.lst
+*.o
+*.d
+*.pre
+*.obj
+*.bin
+
+# MPLAB X private/user files
+nbproject/private/
+*.user
+*.tmp
+
+# VS Code user-local settings
+.vscode/*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Secrets
+secrets.h
+credentials.h
+mqtt_credentials.h
+*.env
+
+# Logs
+*.log
