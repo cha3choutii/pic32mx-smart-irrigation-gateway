@@ -1,8 +1,8 @@
-# PIC32MZ Smart Irrigation Gateway
+# PIC32MX Smart Irrigation Gateway
 
 ## Overview
 
-This project implements a PIC32MZ-based smart irrigation gateway for remote agricultural monitoring and control.
+This project implements a PIC32MX-based smart irrigation gateway for remote agricultural monitoring and control.
 
 The system reads field sensors, controls irrigation actuators, communicates with a remote MQTT server through a GSM/4G module, detects faults locally, logs events, and supports future expansion through CAN field nodes.
 
