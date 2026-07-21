@@ -1,0 +1,7 @@
+- Implemented non-blocking AN7 ADC sampling in potentiometer.c.
+- Configured Sim32-iot4 analog MUX selection A1 with MUXA=0 and MUXB=0.
+- Added 15-second MQTT telemetry scheduling.
+- Added bare ON/OFF and scoped POT=ON/POT=OFF/POT=STATUS commands.
+- Added MQTT acknowledgements for potentiometer commands.
+- Disabled the old automatic fake test telemetry.
+- Added ADC and potentiometer initialization/task calls.

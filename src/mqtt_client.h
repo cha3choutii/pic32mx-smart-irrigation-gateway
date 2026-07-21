@@ -1,0 +1,109 @@
+#ifndef MQTT_CLIENT_H
+#define MQTT_CLIENT_H
+
+#include <stdint.h>
+#include <stdbool.h>
+#include <stddef.h>
+#include "configuration.h"
+#include "mqtt_config.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+typedef enum
+{
+    MQTT_CLIENT_STATE_INIT = 0,
+    MQTT_CLIENT_STATE_CONFIG_ERROR,
+    MQTT_CLIENT_STATE_WAIT_NETWORK,
+    MQTT_CLIENT_STATE_ACQUIRE_CHANNEL,
+
+    MQTT_CLIENT_STATE_CLEANUP_DISC_SEND,
+    MQTT_CLIENT_STATE_CLEANUP_DISC_WAIT,
+    MQTT_CLIENT_STATE_CLEANUP_REL_SEND,
+    MQTT_CLIENT_STATE_CLEANUP_REL_WAIT,
+    MQTT_CLIENT_STATE_CLEANUP_STOP_SEND,
+    MQTT_CLIENT_STATE_CLEANUP_STOP_WAIT,
+
+    MQTT_CLIENT_STATE_START_SEND,
+    MQTT_CLIENT_STATE_START_WAIT,
+
+    MQTT_CLIENT_STATE_TLS_VERSION_SEND,
+    MQTT_CLIENT_STATE_TLS_VERSION_WAIT,
+    MQTT_CLIENT_STATE_TLS_AUTH_SEND,
+    MQTT_CLIENT_STATE_TLS_AUTH_WAIT,
+    MQTT_CLIENT_STATE_TLS_SNI_SEND,
+    MQTT_CLIENT_STATE_TLS_SNI_WAIT,
+
+    MQTT_CLIENT_STATE_ACQUIRE_SEND,
+    MQTT_CLIENT_STATE_ACQUIRE_WAIT,
+    MQTT_CLIENT_STATE_SSL_BIND_SEND,
+    MQTT_CLIENT_STATE_SSL_BIND_WAIT,
+    MQTT_CLIENT_STATE_VERSION_SEND,
+    MQTT_CLIENT_STATE_VERSION_WAIT,
+    MQTT_CLIENT_STATE_CONNECT_SEND,
+    MQTT_CLIENT_STATE_CONNECT_WAIT,
+
+    MQTT_CLIENT_STATE_SUB_TOPIC_COMMAND_SEND,
+    MQTT_CLIENT_STATE_SUB_TOPIC_PROMPT_WAIT,
+    MQTT_CLIENT_STATE_SUB_TOPIC_DATA_SEND,
+    MQTT_CLIENT_STATE_SUB_TOPIC_DATA_WAIT,
+    MQTT_CLIENT_STATE_SUBSCRIBE_SEND,
+    MQTT_CLIENT_STATE_SUBSCRIBE_WAIT,
+
+    MQTT_CLIENT_STATE_CONNECTED,
+    MQTT_CLIENT_STATE_ACQUIRE_PUBLISH_CHANNEL,
+    MQTT_CLIENT_STATE_TOPIC_COMMAND_SEND,
+    MQTT_CLIENT_STATE_TOPIC_PROMPT_WAIT,
+    MQTT_CLIENT_STATE_TOPIC_DATA_SEND,
+    MQTT_CLIENT_STATE_TOPIC_DATA_WAIT,
+    MQTT_CLIENT_STATE_PAYLOAD_COMMAND_SEND,
+    MQTT_CLIENT_STATE_PAYLOAD_PROMPT_WAIT,
+    MQTT_CLIENT_STATE_PAYLOAD_DATA_SEND,
+    MQTT_CLIENT_STATE_PAYLOAD_DATA_WAIT,
+    MQTT_CLIENT_STATE_PUBLISH_SEND,
+    MQTT_CLIENT_STATE_PUBLISH_WAIT,
+
+    MQTT_CLIENT_STATE_RECONNECT_WAIT
+} MQTT_CLIENT_STATES;
+
+typedef struct
+{
+    MQTT_CLIENT_STATES state;
+    uint32_t stateStartTicks;
+    uint32_t reconnectDelayMs;
+    uint8_t retryCount;
+    bool connected;
+    bool subscribed;
+    bool channelLocked;
+    bool publishPending;
+    bool lastPublishSucceeded;
+    bool configurationErrorLogged;
+    char pendingTopic[MQTT_MAX_TOPIC_LENGTH + 1U];
+    char pendingPayload[MQTT_MAX_PAYLOAD_LENGTH + 1U];
+    char receivedTopic[MQTT_MAX_TOPIC_LENGTH + 1U];
+    char receivedPayload[MQTT_MAX_PAYLOAD_LENGTH + 1U];
+    char commandAcknowledgement[MQTT_MAX_PAYLOAD_LENGTH + 1U];
+} MQTT_CLIENT_DATA;
+
+void MQTT_CLIENT_Initialize(void);
+void MQTT_CLIENT_Tasks(void);
+
+/*
+ * Queue one JSON telemetry payload. Only one pending payload is stored.
+ * Returns false when the payload is invalid, too long, or another payload is
+ * already waiting to be published.
+ */
+bool MQTT_CLIENT_PublishTelemetry(const char *jsonPayload);
+bool MQTT_CLIENT_PublishAck(const char *payload);
+
+bool MQTT_CLIENT_IsConnected(void);
+bool MQTT_CLIENT_IsSubscribed(void);
+bool MQTT_CLIENT_LastPublishSucceeded(void);
+MQTT_CLIENT_STATES MQTT_CLIENT_StateGet(void);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* MQTT_CLIENT_H */

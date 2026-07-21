@@ -1,0 +1,7 @@
+#ifndef MQTT_CREDENTIALS_H
+#define MQTT_CREDENTIALS_H
+
+#define MQTT_USERNAME "CHANGE_ME"
+#define MQTT_PASSWORD "CHANGE_ME"
+
+#endif

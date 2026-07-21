@@ -1,0 +1,23 @@
+# Private MQTT credentials
+src/mqtt_credentials.h
+
+# MPLAB X generated build outputs
+**/build/
+**/dist/
+**/nbproject/private/
+**/.generated_files/
+
+# Compiled files
+*.o
+*.d
+*.elf
+*.hex
+*.map
+*.lst
+*.a
+*.log
+
+# Archives and operating-system files
+*.zip
+Thumbs.db
+.DS_Store
