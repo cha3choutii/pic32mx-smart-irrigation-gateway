@@ -23,6 +23,6 @@ Project setup phase.
 
 ## Hardware Target
 
-- MCU: PIC32MZ1024EFM100
+- MCU: PIC32MX795F512L
 - Toolchain: MPLAB XC32
 - Editor: VS Code with MPLAB Extensions
