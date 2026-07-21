@@ -1,23 +1,42 @@
-# Private MQTT credentials
+# Private credentials and environment files
 src/mqtt_credentials.h
+mqtt_credentials.h
+credentials.h
+secrets.h
+*.env
 
-# MPLAB X generated build outputs
-**/build/
-**/dist/
+# MPLAB X private and generated files
 **/nbproject/private/
 **/.generated_files/
+**/.generated/
 
-# Compiled files
-*.o
-*.d
+# Build directories
+**/build/
+**/dist/
+**/debug/
+**/_build/
+**/out/
+
+# Compiled and temporary files
 *.elf
 *.hex
 *.map
 *.lst
+*.o
+*.d
+*.pre
+*.obj
+*.bin
 *.a
+*.tmp
 *.log
 
-# Archives and operating-system files
-*.zip
-Thumbs.db
+# VS Code local logs
+.vscode/*.log
+
+# Operating-system files
 .DS_Store
+Thumbs.db
+
+# Archives
+*.zip
