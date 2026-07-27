@@ -1,23 +1,22 @@
 #ifndef MQTT_CONFIG_H
 #define MQTT_CONFIG_H
-#include "mqtt_credentials.h"
+
 /*
- * HiveMQ Cloud connection settings.
+ * Public HiveMQ Cloud connection settings.
  *
- * Copy these three values from the HiveMQ Cloud console:
- *   1. Overview -> TLS MQTT URL: use only the hostname, without mqtts://
- *   2. Access Management -> Username
- *   3. Access Management -> Password
- *
- * Example hostname format:
- *   xxxxxxxxxxxx.s1.eu.hivemq.cloud
+ * MQTT_USERNAME and MQTT_PASSWORD are deliberately kept in the local,
+ * Git-ignored mqtt_credentials.h file. Never put credentials back in this
+ * public configuration file.
  */
-#define MQTT_BROKER_HOST                 "671fd204cecd4669bc79f3058a207556.s1.eu.hivemq.cloud"
+#include "mqtt_credentials.h"
+
+#ifndef MQTT_BROKER_HOST
+#define MQTT_BROKER_HOST                 "PASTE_YOUR_HIVEMQ_HOSTNAME"
+#endif
 #define MQTT_BROKER_PORT                 8883U
 
-
 /* Must be unique among clients connected to the same broker. */
-#define FIRMWARE_VERSION                 "1.4-POT-MQTT"
+#define FIRMWARE_VERSION                 "2.0-IRRIGATION-CONTROLLER"
 #define MQTT_CLIENT_ID                   "pic32-irrigation-001"
 #define MQTT_CONNECTION_LABEL            "HiveMQ Cloud"
 
@@ -55,13 +54,13 @@
 #define MQTT_COMMAND_TOPIC               "pic32/irrigation/command"
 #define MQTT_ACK_TOPIC                   "pic32/irrigation/ack"
 #define MQTT_AUTOMATIC_TEST_PUBLISH      0U
-#define MQTT_TEST_PAYLOAD                "{\"device\":\"pic32-irrigation-001\",\"sensor\":\"potentiometer\"}"
+#define MQTT_TEST_PAYLOAD                "{\"device\":\"pic32-irrigation-001\",\"system\":\"irrigation\"}"
 #define MQTT_PING_COMMAND                "PING"
 #define MQTT_PONG_RESPONSE               "PONG"
 
 /* Buffers. */
 #define MQTT_MAX_TOPIC_LENGTH            128U
-#define MQTT_MAX_PAYLOAD_LENGTH          256U
+#define MQTT_MAX_PAYLOAD_LENGTH          512U
 #define MQTT_COMMAND_BUFFER_SIZE         512U
 
 /* Non-blocking state-machine timing. */

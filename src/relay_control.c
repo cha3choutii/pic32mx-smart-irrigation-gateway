@@ -55,7 +55,7 @@ static void RelayOffInternal(uint8_t index, bool timedOut)
     }
 }
 
-static bool RelayOnTimed(uint8_t relayNumber, uint32_t durationSeconds)
+bool RELAY_CONTROL_SetTimed(uint8_t relayNumber, uint32_t durationSeconds)
 {
     const uint8_t index = (uint8_t)(relayNumber - 1U);
 
@@ -73,7 +73,7 @@ static bool RelayOnTimed(uint8_t relayNumber, uint32_t durationSeconds)
     return true;
 }
 
-static bool RelayOff(uint8_t relayNumber)
+bool RELAY_CONTROL_SetOff(uint8_t relayNumber)
 {
     const uint8_t index = (uint8_t)(relayNumber - 1U);
 
@@ -212,7 +212,7 @@ bool RELAY_CONTROL_CommandExecute(const char *command,
 
     if (strcmp(action, "OFF") == 0)
     {
-        (void)RelayOff(relayNumber);
+        (void)RELAY_CONTROL_SetOff(relayNumber);
         (void)snprintf(acknowledgement,
                        acknowledgementSize,
                        "{\"ok\":true,\"relay\":%u,\"state\":\"OFF\"}",
@@ -247,7 +247,7 @@ bool RELAY_CONTROL_CommandExecute(const char *command,
             return false;
         }
 
-        if (!RelayOnTimed(relayNumber, durationSeconds))
+        if (!RELAY_CONTROL_SetTimed(relayNumber, durationSeconds))
         {
             WriteError(acknowledgement,
                        acknowledgementSize,

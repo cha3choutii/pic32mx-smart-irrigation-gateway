@@ -35,6 +35,13 @@ bool RELAY_CONTROL_CommandExecute(const char *command,
 /* Reads one automatic-shutdown event, when available. */
 bool RELAY_CONTROL_EventRead(char *eventPayload, size_t eventPayloadSize);
 
+/*
+ * Low-level actuator API used by the irrigation safety controller.
+ * The public MQTT command path must go through IRRIGATION_CommandExecute;
+ * these functions do not apply irrigation interlocks by themselves.
+ */
+bool RELAY_CONTROL_SetTimed(uint8_t relayNumber, uint32_t durationSeconds);
+bool RELAY_CONTROL_SetOff(uint8_t relayNumber);
 bool RELAY_CONTROL_IsOn(uint8_t relayNumber);
 uint32_t RELAY_CONTROL_RemainingSeconds(uint8_t relayNumber);
 void RELAY_CONTROL_AllOff(void);
