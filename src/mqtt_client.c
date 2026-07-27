@@ -2,8 +2,8 @@
 #include "mqtt_client.h"
 #include "gsm_on.h"
 #include "uart_gsm.h"
+#include "irrigation_controller.h"
 #include "relay_control.h"
-#include "potentiometer.h"
 
 #include <stdio.h>
 #include <stdarg.h>
@@ -350,37 +350,19 @@ static void IncomingMessageService(void)
     }
     else
     {
-        const POTENTIOMETER_COMMAND_RESULT potentiometerResult =
-            POTENTIOMETER_CommandExecute(
+        const IRRIGATION_COMMAND_RESULT result =
+            IRRIGATION_CommandExecute(
                 mqtt_clientData.receivedPayload,
                 mqtt_clientData.commandAcknowledgement,
                 sizeof(mqtt_clientData.commandAcknowledgement));
 
-        if (potentiometerResult != POTENTIOMETER_COMMAND_NOT_HANDLED)
+        if (PublishQueue(MQTT_ACK_TOPIC,
+                         mqtt_clientData.commandAcknowledgement))
         {
-            if (PublishQueue(MQTT_ACK_TOPIC,
-                             mqtt_clientData.commandAcknowledgement))
-            {
-                UART_GSM_Log(
-                    potentiometerResult == POTENTIOMETER_COMMAND_ACCEPTED ?
-                    "[COMMAND] Potentiometer command accepted. Acknowledgement queued.\r\n" :
-                    "[COMMAND] Potentiometer command rejected. Error acknowledgement queued.\r\n");
-            }
-        }
-        else
-        {
-            const bool accepted = RELAY_CONTROL_CommandExecute(
-                mqtt_clientData.receivedPayload,
-                mqtt_clientData.commandAcknowledgement,
-                sizeof(mqtt_clientData.commandAcknowledgement));
-
-            if (PublishQueue(MQTT_ACK_TOPIC,
-                             mqtt_clientData.commandAcknowledgement))
-            {
-                UART_GSM_Log(accepted ?
-                    "[COMMAND] Relay command accepted. Acknowledgement queued.\r\n" :
-                    "[COMMAND] Command rejected. Error acknowledgement queued.\r\n");
-            }
+            UART_GSM_Log(
+                result == IRRIGATION_COMMAND_ACCEPTED ?
+                "[COMMAND] Irrigation command accepted. Acknowledgement queued.\r\n" :
+                "[COMMAND] Irrigation command rejected. Error acknowledgement queued.\r\n");
         }
     }
 }
@@ -465,10 +447,9 @@ void MQTT_CLIENT_Tasks(void)
         {
             mqtt_clientData.configurationErrorLogged = true;
             UART_GSM_Log(
-                "\r\n[MQTT CONFIG ERROR] Edit src/mqtt_config.h and paste the "
-                "HiveMQ TLS hostname, MQTT username, and MQTT password. The "
-                "hostname must not include mqtts:// or :8883. Then clean-build "
-                "and program the PIC.\r\n");
+                "\r\n[MQTT CONFIG ERROR] Set MQTT_USERNAME and MQTT_PASSWORD "
+                "in the local src/mqtt_credentials.h file. Do not commit that "
+                "file. Then clean-build and program the PIC.\r\n");
         }
         return;
     }

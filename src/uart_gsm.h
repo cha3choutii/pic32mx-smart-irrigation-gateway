@@ -11,7 +11,7 @@ extern "C" {
 #endif
 
 #define UART_GSM_MQTT_TOPIC_MAX_LENGTH       128U
-#define UART_GSM_MQTT_PAYLOAD_MAX_LENGTH     256U
+#define UART_GSM_MQTT_PAYLOAD_MAX_LENGTH     512U
 
 /* UART1 = PIC32MX795 <-> A7682E; UART6 = PIC32MX795 -> PC diagnostics. */
 void UART_GSM_Initialize(void);

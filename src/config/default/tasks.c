@@ -97,9 +97,14 @@ void SYS_Tasks ( void )
     /* Connect/publish and process subscribed commands. */
     MQTT_CLIENT_Tasks();
 
-    /* Read and publish the potentiometer every 15 seconds when enabled. */
+    /* Continuously sample the real A1 potentiometer as soil sensor 1. */
     POTENTIOMETER_Tasks();
 
+    /*
+     * Update the dynamic sensor simulation, AUTO/MANUAL control, safety
+     * interlocks and the complete five-second MQTT telemetry snapshot.
+     */
+    IRRIGATION_Tasks();
 
 }
 

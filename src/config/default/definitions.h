@@ -60,6 +60,7 @@
 #include "mqtt_client.h"
 #include "relay_control.h"
 #include "potentiometer.h"
+#include "irrigation_controller.h"
 
 
 

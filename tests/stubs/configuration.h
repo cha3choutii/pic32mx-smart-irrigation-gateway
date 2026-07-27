@@ -1,0 +1,3 @@
+#ifndef TEST_CONFIGURATION_H
+#define TEST_CONFIGURATION_H
+#endif

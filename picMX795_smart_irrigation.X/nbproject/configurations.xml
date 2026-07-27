@@ -43,6 +43,7 @@
       <itemPath>../src/mqtt_client.h</itemPath>
       <itemPath>../src/uart_gsm.h</itemPath>
       <itemPath>../src/potentiometer.h</itemPath>
+      <itemPath>../src/irrigation_controller.h</itemPath>
     </logicalFolder>
     <logicalFolder name="ExternalFiles"
                    displayName="Important Files"
@@ -117,6 +118,7 @@
       <itemPath>../src/relay_control.c</itemPath>
       <itemPath>../src/uart_gsm.c</itemPath>
       <itemPath>../src/potentiometer.c</itemPath>
+      <itemPath>../src/irrigation_controller.c</itemPath>
     </logicalFolder>
   </logicalFolder>
   <projectmakefile>Makefile</projectmakefile>

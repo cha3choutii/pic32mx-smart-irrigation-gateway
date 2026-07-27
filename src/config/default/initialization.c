@@ -180,7 +180,7 @@ void SYS_Initialize ( void* data )
     /* ADC1 will read the A1 potentiometer through AN7/RB7. */
     ADC_Initialize();
 
-    /* K1-K4 on RD1-RD4 are forced OFF before any network task starts. */
+    /* K1-K4 use S1_PIC..S4_PIC on RD2..RD5. Force them OFF first. */
     RELAY_CONTROL_Initialize();
 
 	UART1_Initialize();
@@ -190,6 +190,7 @@ void SYS_Initialize ( void* data )
 
     UART_GSM_Initialize();
     POTENTIOMETER_Initialize();
+    IRRIGATION_Initialize();
     GSM_ON_Initialize();
     MQTT_CLIENT_Initialize();
 

@@ -36,12 +36,18 @@
 
 int main ( void )
 {
-    /* Initialize all modules */
+    /*
+     * Starts the real soil-1 ADC, realistic missing-sensor simulation,
+     * four actuators, AUTO/MANUAL control, safety logic and GSM/MQTT.
+     */
     SYS_Initialize ( NULL );
 
     while ( true )
     {
-        /* Maintain state machines of all polled MPLAB Harmony modules. */
+        /*
+         * All work is non-blocking: ADC sampling, dynamic simulation,
+         * irrigation decisions, relay timing and MQTT communication.
+         */
         SYS_Tasks ( );
     }
 
